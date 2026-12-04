@@ -115,20 +115,53 @@
         <span class="label">Sekund</span>
       </div>
     </div>
+    <div class="message" id="message-2">Chyba należy życzyć połamania priór czy jakoś tak?</div>
+    <br>
+    <h1 id="title">Ale przedtem</h1>
+    <h3>Licznik czasu do studniówki</h3> <br>
+    
+    <div class="countdown" id="countdown-2">
+      <div class="time-box">
+        <span class="number" id="days-2">00</span>
+        <span class="label">Dni</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="hours-2">00</span>
+        <span class="label">Godzin</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="minutes-2">00</span>
+        <span class="label">Minut</span>
+      </div>
+      <div class="time-box">
+        <span class="number" id="seconds-2">00</span>
+        <span class="label">Sekund</span>
+      </div>
+    </div>
 
-    <div class="message" id="message">Czas minął! Szczęśliwego Nowego Roku! 🎉</div>
+    <div class="message" id="message-2">Czas minął! Szczęśliwego Nowego Roku! 🎉</div>
+    <br><br><hr><br><p>Podsumowania i klasowe wspominki już niedługo!</p>
   </div>
 
   <script>
     // Ustaw docelową datę (RRRR-MM-DDTHH:MM:SS)
     const targetDate = new Date("2027-04-30T13:00:00").getTime();
+    const targetDate2 = new Date("2027-01-28T00:00:00").getTime();
 
+    
     const daysEl = document.getElementById("days");
     const hoursEl = document.getElementById("hours");
     const minutesEl = document.getElementById("minutes");
     const secondsEl = document.getElementById("seconds");
     const countdownEl = document.getElementById("countdown");
     const messageEl = document.getElementById("message");
+
+    const daysEl_1 = document.getElementById("days-2");
+    const hoursEl_1 = document.getElementById("hours-2");
+    const minutesEl_1 = document.getElementById("minutes-2");
+    const secondsEl_1 = document.getElementById("seconds-2");
+    const countdownEl_1 = document.getElementById("countdown-2");
+    const messageEl_1 = document.getElementById("message-2");
 
     // Funkcja dopisująca zero z przodu dla liczb jednocyfrowych (np. 09 zamiast 9)
     const pad = (num) => String(num).padStart(2, "0");
@@ -158,6 +191,32 @@
     // Wywołaj od razu, aby uniknąć opóźnienia 1 sekundy przy ładowaniu strony
     updateCountdown();
     const timer = setInterval(updateCountdown, 1000);
+
+    function updateCountdown_2() {
+      const now = new Date().getTime();
+      const distance = targetDate2 - now;
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        countdownEl_1.style.display = "none";
+        messageEl_1.style.display = "block";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl_1.textContent = pad(days);
+      hoursEl_1.textContent = pad(hours);
+      minutesEl_1.textContent = pad(minutes);
+      secondsEl_1.textContent = pad(seconds);
+    }
+
+    // Wywołaj od razu, aby uniknąć opóźnienia 1 sekundy przy ładowaniu strony
+    updateCountdown();
+    const timer_2 = setInterval(updateCountdown_2, 1000);
   </script>
 
 </body>
