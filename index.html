@@ -3,9 +3,8 @@
   <h1><a href="/foto">Foto 📷</a></h1>
 </center>
 
-
 <script>
-  const RECIRECTS = {
+  const REDIRECTS = {
     foto: 'https://serwer.tail8a872f.ts.net',
     galeria: '/foto'
   };
@@ -26,12 +25,10 @@
         destination = REDIRECTS.galeria;
         break;
       default:
-        // nieznany parametr – ignorujemy lub logujemy
         console.warn('Nieznany redirect:', target);
         return;
     }
 
-    // Przekierowanie
     window.location.replace(destination);
   })();
 </script>
