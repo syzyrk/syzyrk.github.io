@@ -2,3 +2,36 @@
   <h1><a href="/tozaszybkomija">to za szybko mija...</a></h1>
   <h1><a href="/foto">Foto 📷</a></h1>
 </center>
+
+
+<script>
+  const RECIRECTS = {
+    foto: 'https://serwer.tail8a872f.ts.net',
+    galeria: '/foto'
+  };
+
+  (function handleRedirect() {
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('redirect');
+
+    if (!target) return;
+
+    let destination;
+
+    switch (target) {
+      case 'foto':
+        destination = REDIRECTS.foto;
+        break;
+      case 'galeria':
+        destination = REDIRECTS.galeria;
+        break;
+      default:
+        // nieznany parametr – ignorujemy lub logujemy
+        console.warn('Nieznany redirect:', target);
+        return;
+    }
+
+    // Przekierowanie
+    window.location.replace(destination);
+  })();
+</script>
